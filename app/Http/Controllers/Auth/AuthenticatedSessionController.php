@@ -25,12 +25,27 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $request->authenticate(); // valida credenciales
+        $request->session()->regenerate(); // protege la sesión
 
-        $request->session()->regenerate();
+        // Obtener el usuario autenticado
+        $user = Auth::user();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // Redirigir según el rol
+        switch ($user->rol) {
+            case 'admin':
+                return redirect()->route('admin.users.index');
+            case 'profesor':
+                return redirect()->route('profesor.home'); // define esta ruta
+            case 'tutor':
+                return redirect()->route('tutor.home'); // define esta ruta
+            case 'alumno':
+                return redirect()->route('alumno.home'); // define esta ruta
+            default:
+                return redirect(RouteServiceProvider::HOME);
+        }
     }
+
 
     /**
      * Destroy an authenticated session.

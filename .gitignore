@@ -17,3 +17,15 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+/vendor
+/node_modules
+/public/storage
+/storage/*.key
+/storage/logs
+/storage/framework/*
+/.env
+.env.*
+.phpunit.result.cache
+npm-debug.log
+yarn-error.log

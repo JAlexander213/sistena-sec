@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -22,17 +23,28 @@ Route::middleware('guest')->group(function () {
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 
-    Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
-                ->name('password.request');
+    Route::get('forgot-password', [ForgotPasswordController::class, 'showForgotForm'])
+                ->name('password.forgot');
 
-    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
-                ->name('password.email');
+    Route::post('forgot-password', [ForgotPasswordController::class, 'sendCode'])
+                ->name('password.send.code');
+
+    Route::get('verify-code', [ForgotPasswordController::class, 'showVerifyForm'])
+                ->name('password.verify');
+
+    Route::post('verify-code', [ForgotPasswordController::class, 'verifyCode'])
+                ->name('password.verify.code'); //password-verify-code es el nombre de la ruta para verificar el codigo
+    Route::get('reset-password', [ForgotPasswordController::class, 'showResetForm'])
+                ->name('password.reset.form');
+
+    Route::post('reset-password', [ForgotPasswordController::class, 'resetPassword'])
+                ->name('password.store');
 
     Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
                 ->name('password.reset');
 
-    Route::post('reset-password', [NewPasswordController::class, 'store'])
-                ->name('password.store');
+    // Route::post('reset-password', [NewPasswordController::class, 'store'])
+    //             ->name('password.store');
 });
 
 Route::middleware('auth')->group(function () {

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Panel Alumno</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    @include('admin.partials.styles')
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    {{-- SIDEBAR --}}
+    @include('alumno.partials.panel')
+
+    {{-- CONTENIDO --}}
+    <main class="main-content">
+
+        {{-- TOPBAR --}}
+        <div class="topbar">
+            <h2>Inicio</h2>
+        </div>
+
+        {{-- CARD USUARIO --}}
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3>Información del usuario</h3>
+
+            <p><strong>Nombre:</strong> {{ auth()->user()->nombre }}</p>
+            <p><strong>Apellido:</strong> {{ auth()->user()->apellido }}</p>
+            <p><strong>Rol:</strong> {{ ucfirst(auth()->user()->rol) }}</p>
+            <p><strong>Email:</strong> {{ auth()->user()->email }}</p>
+            <p><strong>Grado:</strong> {{ auth()->user()->alumno->grado }}</p>
+            <p><strong>Grupo:</strong> {{ auth()->user()->alumno->grupos->first()->nombre ?? 'N/A' }}</p>
+        </div>
+
+        {{-- CARD ACTIVIDAD RECIENTE --}}
+        <div class="card">
+            <h3>Actividad reciente</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Actividad</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($activities as $activity)
+                        <tr>
+                            <td>{{ $activity->user->nombre }} {{ $activity->user->apellido }}</td>
+                            <td>{{ $activity->action }}</td>
+                            <td>{{ $activity->created_at->format('d/m/Y H:i') }}</td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="3">No hay actividades recientes.</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

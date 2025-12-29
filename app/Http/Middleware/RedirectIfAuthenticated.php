@@ -15,16 +15,21 @@ class RedirectIfAuthenticated
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, string ...$guards): Response
-    {
-        $guards = empty($guards) ? [null] : $guards;
-
-        foreach ($guards as $guard) {
-            if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
-            }
+    public function handle(Request $request, Closure $next, ...$guards)
+{
+    foreach ($guards as $guard) {
+        if (Auth::guard($guard)->check()) {
+            return match (Auth::user()->rol) {
+                'admin'    => redirect()->route('admin'),
+                'profesor' => redirect()->route('profesor.home'),
+                'tutor'    => redirect()->route('tutor.home'),
+                'alumno'   => redirect()->route('alumno.home'),
+                default    => redirect('/'),
+            };
         }
-
-        return $next($request);
     }
+
+    return $next($request);
+}
+
 }

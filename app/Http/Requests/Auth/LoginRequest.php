@@ -41,11 +41,11 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) { //si no se autentica
+            RateLimiter::hit($this->throttleKey()); //aumenta el contador de intentos fallidos
 
-            throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+            throw ValidationException::withMessages([ //lanza una excepcion de validacion
+                'email' => trans('auth.failed'), //mensaje de error de autenticacion fallida
             ]);
         }
 
