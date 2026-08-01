@@ -21,7 +21,7 @@ class UserController extends Controller
         $filters = $request->only(['rol', 'search']); //obtiene los datos de la solicitud
 
         return view('admin.users.index', [
-            'users' => $this->service->list($filters)
+            'users' => $this->service->list($filters) //list es un metodo del atributo service
         ]);
     }
 

@@ -236,7 +236,7 @@
         </thead>
         <tbody>
             @foreach($boleta as $item)
-                <tr class="{{ $item['promedio'] < 6 ? 'failed-row' : '' }}"> <!-- Resalta fila si reprobada -->
+                <tr class="{{ $item['promedio'] < 6 ? 'failed-row' : '' }}">
                     <td>{{ $item['materia'] }}</td>
                     <td class="text-center">{{ $item['trim1'] ?? '-' }}</td>
                     <td class="text-center">{{ $item['trim2'] ?? '-' }}</td>

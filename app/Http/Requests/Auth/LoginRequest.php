@@ -39,7 +39,7 @@ class LoginRequest extends FormRequest
      */
     public function authenticate(): void
     {
-        $this->ensureIsNotRateLimited();
+        $this->ensureIsNotRateLimited(); //verifica si el usuario ha superado el limite de intentos de inicio de sesion
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) { //si no se autentica
             RateLimiter::hit($this->throttleKey()); //aumenta el contador de intentos fallidos
@@ -49,7 +49,7 @@ class LoginRequest extends FormRequest
             ]);
         }
 
-        RateLimiter::clear($this->throttleKey());
+        RateLimiter::clear($this->throttleKey()); //limpia el contador de intentos fallidos
     }
 
     /**
@@ -78,8 +78,11 @@ class LoginRequest extends FormRequest
     /**
      * Get the rate limiting throttle key for the request.
      */
+    //el throttling es una tecnica de seguridad para evitar ataques de fuerza bruta
+    //por ejemplo si un usuario intenta hacer muchos intentos de inicio de sesion en un corto periodo de tiempo
+    //si fuera el caso, daria como resultado un bloqueo de la cuenta
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip()); //devuelve la clave de throttling
     }
 }

@@ -231,7 +231,7 @@
     <div class="login-form">
         <div class="form-content">
 
-            @if (session('status'))
+            @if (session('status')) {{-- Si hay un mensaje de sesion --}}
                 <div class="status">{{ session('status') }}</div>
             @endif
 
@@ -240,15 +240,15 @@
                 <p>Acceso al sistema escolar</p>
             </div>
 
-            <form method="POST" action="{{ route('login') }}">
-                @csrf
+            <form method="POST" action="{{ route('login') }}"> {{-- sirve para enviar el formulario --}}
+                @csrf <!-- Token de seguridad -->
 
                 <div class="form-group">
                     <label>Email</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-envelope"></i>
                         <input type="email" name="email"
-                               value="{{ old('email') }}"
+                               value="{{ old('email') }}" 
                                required autofocus
                                placeholder="correo@escuela.com">
                     </div>

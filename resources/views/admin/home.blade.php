@@ -31,7 +31,7 @@
         <div class="card" style="margin-bottom: 2rem;">
             <h3>Información del usuario</h3>
 
-            <p><strong>Nombre:</strong> {{ auth()->user()->nombre }}</p>
+            <p><strong>Nombre:</strong> {{ auth()->user()->nombre }}</p> {{--auth para obtener informacion del usuario logueado --}}
             <p><strong>Apellido:</strong> {{ auth()->user()->apellido }}</p>
             <p><strong>Rol:</strong> {{ ucfirst(auth()->user()->rol) }}</p>
             <p><strong>Email:</strong> {{ auth()->user()->email }}</p>
@@ -58,7 +58,7 @@
                                     {{ $activity->user->nombre }}
                                     {{ $activity->user->apellido }}
                                 </td>
-                                <td>{{ $activity->action }}</td>
+                                <td>{{ $activity->action }}</td>  {{--diffForHumans() sirve para mostrar tiempo relativo--}}
                                 <td>{{ $activity->created_at->diffForHumans() }}</td>  {{-- Muestra tiempo relativo --}}
                             </tr>
                         @empty

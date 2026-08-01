@@ -17,4 +17,9 @@ class Tutor extends Model
     {
         return $this->belongsTo(Grupo::class);
     }
+
+    public function alumnos()
+    {
+        return $this-> belongsTo(Alumno::class);
+    }
 }

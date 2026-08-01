@@ -1,3 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Daltonismo (modo daltonismo) */
+.daltonismo {
+	/* Ajuste visual para simular variantes de daltonismo: escala de grises ligera y menos saturación */
+	filter: grayscale(80%) saturate(60%) contrast(95%);
+}
+
+/* Estilos para el botón fijo (se puede usar utilidades de Tailwind en la plantilla, esto es un refuerzo) */
+#daltonismo-toggle {
+	opacity: 0.95;
+}
+#daltonismo-toggle:hover {
+	opacity: 1;
+}
+
+/* Icono dentro del botón */
+#daltonismo-icon { width: 1.25rem; height: 1.25rem; }

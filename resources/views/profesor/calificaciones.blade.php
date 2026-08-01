@@ -258,14 +258,21 @@
             <h4>Actualizar calificaciones</h4>
             @for ($i = 1; $i <= 3; $i++)
                 <div style="margin-bottom: 1rem;">
-                    <label for="trimestre_{{ $i }}">{{ $i }}er Trimestre:</label>
+                    <label for="trimestre_{{ $i }}">{{ $i }}
+                        @if ($i == 2)
+                        do trimestre
+                        @endif
+                        @if ($i == 1 || $i == 3)
+                        er trimestre
+                        @endif
+                    </label>
                     <input type="number" step="0.01" min="0" max="10" name="trimestre_{{ $i }}" id="trimestre_{{ $i }}" value="{{ $califs[$i] ?? '' }}" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; width: 100px;">
                 </div>
             @endfor
             <button type="submit" style="padding: 0.5rem 1rem; background-color: #1a3a5a; color: white; border: none; border-radius: 4px; cursor: pointer;">Guardar</button>
         </form>
     </div>
-</div>
+</div>  
 
 
 </body>

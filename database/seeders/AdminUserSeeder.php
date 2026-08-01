@@ -17,7 +17,7 @@ class AdminUserSeeder extends Seeder
             'nombre' => 'Admin',
             'apellido' => 'Sistema',
             'email' => 'admin@gmail.com',
-            'password' => Hash::make('password'), // Cambia esto por una contraseña segura
+            'password' => Hash::make('password'),
             'rol' => 'admin',
             'status' => true,
         ]);

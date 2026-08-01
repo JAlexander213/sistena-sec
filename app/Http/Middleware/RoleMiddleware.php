@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    public function handle($request, Closure $next, $rol)
+    public function handle($request, Closure $next, $rol) //un closure es una funcion anonima que se puede pasar como argumento
     {
         if (!Auth::check()) {
             return redirect('/login'); // Redirige a login si no está autenticado
@@ -17,6 +17,6 @@ class RoleMiddleware
             abort(403, 'No tienes permisos para acceder a esta página.'); // Acceso denegado si el rol no coincide
         }
 
-        return $next($request);
+        return $next($request); // Continúa con la siguiente acción si el rol coincide
     }
 }
